@@ -1,0 +1,146 @@
+
+
+
+:root {
+    --principal: #c8102e;
+    --fondo: #f4f6f8;
+    --texto: #1f2937;
+    --radio: 12px;
+    --gap: 1.5rem;
+}
+
+
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+
+body {
+    font-family: system-ui, "Segoe UI", Roboto, sans-serif;
+    background: var(--fondo);
+    color: var(--texto);
+    line-height: 1.5;
+}
+
+.cabecera {
+    padding: 2.5rem 1.5rem 1rem;
+    text-align: center;
+}
+
+.cabecera h1 { font-size: 2rem; }
+.cabecera p { color: #6b7280; }
+
+.catalogo {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--gap);
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 1.5rem;
+}
+
+
+
+
+.card {
+    display: flex;
+    flex-direction: column;
+    background: #fff;
+    border-radius: var(--radio);
+    box-shadow: 0 4px 12px rgba(0,0,0,.08);
+    padding: 1rem;
+    transition: transform .2s ease, box-shadow .2s ease;
+
+    overflow: hidden; /*Recorta lo que sobresale cuando la imagen escala al pasar el ratón por encima*/
+
+}
+
+.card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 8px;
+
+
+    transition: transform 0.35s ease; /*Pequeña transicion smooth cuando la imagen escala al pasar el ratón por encima*/
+   
+}
+
+.card h2 { font-size: 1.1rem; margin: .75rem 0 .25rem; }
+.categoria { font-size: .85rem; color: #6b7280; }
+
+.precio {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--principal);
+    margin: .5rem 0 1rem;
+}
+
+.boton {
+    margin-top: auto;
+    padding: .6rem 1rem;
+    border-radius: 8px;
+    background: var(--principal);
+    color: #fff;
+    text-align: center;
+    text-decoration: none;
+}
+
+@media (max-width: 1024px) {
+.catalogo {
+grid-template-columns: repeat(2, 1fr);
+}
+}
+@media (max-width: 600px) {
+.catalogo { grid-template-columns: 1fr; }
+}
+
+   /* Mejora: modo oscuro
+   
+   En mi caso lo hice de un modo muy básico, solamente cambia el color de fondo a negro, manteniendo el texto en blanco si el sistema operativo está en modo oscuro.*/
+
+@media screen and(prefers-color-scheme: dark){
+  
+    body {
+        background-color: black;
+        color: white;
+    }
+    
+}
+
+
+
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(0,0,0,.15);
+    
+}
+
+/*Mejora: Zoom a la imagen cuando se pasa el ratón por encima*/
+.card:hover img{
+    transform:scale(1.25); /* 25% de zoom */
+}
+
+.boton:focus-visible {
+    outline: 3px solid #111;
+    outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+.card { transition: none; }
+}
+
+
+.footer{
+     width: 100%;
+    text-align: center;
+    padding: 10px 0;
+    margin-top: 20px;
+    color: gray;
+}
+
+
+
+
+
